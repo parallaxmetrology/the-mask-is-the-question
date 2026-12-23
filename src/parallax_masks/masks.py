@@ -113,7 +113,9 @@ def edge_direction(rgb):
     f = m * keep
     if not keep.any():
         return Reading("edge_direction", f, None, {"alignment": None, "main_direction": None, "agreement": None})
-    p = np.histogram(np.arctan2(gy, gx)[keep], bins=8, range=(-np.pi, np.pi))[0].astype(float)
+    # Compute angles in double precision, then round to the notebook's float32 bin edges.
+    angles = np.arctan2(gy[keep], gx[keep], dtype=np.float64).astype(np.float32)
+    p = np.histogram(angles, bins=8, range=(-np.pi, np.pi))[0].astype(float)
     p /= p.sum() + 1e-9
     alignment = float(1 - (-np.sum(p * np.log2(p + 1e-9))) / np.log2(8))
     # Average the doubled angles, so that light-to-dark and dark-to-light edges of the same line agree.
