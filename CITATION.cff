@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "The mask is the question: one picture, many masks, side by side"
+type: software
+authors:
+  - family-names: Parrish
+    given-names: Russell
+    orcid: https://orcid.org/0009-0008-9781-7995
+version: "0.1.0"
+license: MIT
+url: https://parallaxmetrology.com/the-mask-is-the-question.html
+repository-code: https://github.com/parallaxmetrology/the-mask-is-the-question
+abstract: >
+  Deterministic image masks applied to one picture and shown side by side, to make visible how
+  a measurement such as a picture's center depends on the rule for which pixels count.
